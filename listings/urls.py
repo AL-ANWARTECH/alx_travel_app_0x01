@@ -1,11 +1,14 @@
-from django.urls import path
+from django.urls import path, include
+from rest_framework.routers import DefaultRouter
 from . import views
 
 app_name = 'listings'
 
+# Create router and register viewsets
+router = DefaultRouter()
+router.register(r'listings', views.ListingViewSet)
+router.register(r'bookings', views.BookingViewSet)
+
 urlpatterns = [
-    # Add your listing URLs here
-    # Example patterns you might add later:
-    # path('', views.listing_list, name='listing_list'),
-    # path('<int:pk>/', views.listing_detail, name='listing_detail'),
+    path('', include(router.urls)),
 ]
